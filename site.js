@@ -28,16 +28,6 @@ document.addEventListener('keydown', (event) => {
 
 document.querySelector('.header').classList.add('menu-ready');
 
-function openLinkedInsight() {
-  const target = document.getElementById(window.location.hash.slice(1));
-  if (target instanceof HTMLDetailsElement && target.closest('.insight-grid')) {
-    target.open = true;
-  }
-}
-
-openLinkedInsight();
-window.addEventListener('hashchange', openLinkedInsight);
-
 if (form) {
   const selectedPractice = new URLSearchParams(window.location.search).get('practice');
   if ([...practiceArea.options].some((option) => option.value === selectedPractice)) {
@@ -46,8 +36,27 @@ if (form) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    form.reset();
-    status.textContent = 'Demo complete. Your sample enquiry was not sent or saved.';
+    const name = document.querySelector('#enquiry-name').value.trim();
+    const email = document.querySelector('#enquiry-email').value.trim();
+    const phone = document.querySelector('#enquiry-phone').value.trim();
+    const message = document.querySelector('#enquiry-message').value.trim();
+    if (!name || !message) {
+      status.textContent = 'Please enter your name and a brief message.';
+      form.querySelector(name ? '#enquiry-message' : '#enquiry-name').focus();
+      return;
+    }
+
+    const subject = encodeURIComponent('Website enquiry');
+    const body = encodeURIComponent([
+      `Name: ${name}`,
+      `Email: ${email}`,
+      ...(phone ? [`Phone: ${phone}`] : []),
+      `Practice area: ${practiceArea.value}`,
+      '',
+      message
+    ].join('\r\n'));
+    status.textContent = 'Send the draft from your email app. You can also use the contact email on this page.';
+    window.location.href = `mailto:contact@lentonssolicitors.com?subject=${subject}&body=${body}`;
   });
 
   form.addEventListener('input', () => {
