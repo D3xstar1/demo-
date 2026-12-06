@@ -69,6 +69,13 @@ details[open] > summary::after { content: '−' / ''; }
 .people article { min-height: 6rem; display: flex; align-items: center; gap: 1.1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
 .people h3, .people p { margin: 0; }
 .people p { color: var(--muted); }
+.people-portrait { width: clamp(3.5rem, 9vw, 5.5rem); height: auto; aspect-ratio: 1; object-fit: cover; }
+.profile-copy h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.profile-copy p + h2 { margin-top: 2rem; }
+.profile-copy ul { padding-inline-start: 1.25rem; }
+.profile-portrait { display: block; width: min(100%, 17rem); height: auto; margin-bottom: 1.5rem; }
+.profile-contact a, .contact-address { overflow-wrap: anywhere; }
+.contact-address, .footer-address { font-style: normal; }
 .insights { background: #ebece5; }
 #insights .section { padding-block: clamp(2.5rem, 5vw, 4.75rem); align-items: center; }
 #insights h2, #insights p { margin: 0; }
