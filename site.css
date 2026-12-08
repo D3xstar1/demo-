@@ -83,8 +83,7 @@ details[open] > summary::after { content: '−' / ''; }
 .profile-contact a, .contact-address { overflow-wrap: anywhere; }
 .contact-address, .footer-address { font-style: normal; }
 .insights { background: var(--surface); }
-#insights .section { padding-block: clamp(2.5rem, 5vw, 4.75rem); align-items: center; }
-#insights h2, #insights p { margin: 0; }
+#copy-email[hidden] { display: none; }
 .contact form { border-top: 2px solid var(--burgundy); padding-top: 1.25rem; }
 #form-note, #delivery-note { color: var(--muted); }
 .contact-address { overflow-wrap: anywhere; }
@@ -150,7 +149,6 @@ footer { background: var(--navy-deep); color: white; padding-bottom: env(safe-ar
 
 @media (max-width: 38rem) {
   .fields { grid-template-columns: 1fr; }
-  #insights .split { gap: .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

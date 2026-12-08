@@ -29,6 +29,28 @@ document.addEventListener('keydown', (event) => {
 document.querySelector('.header').classList.add('menu-ready');
 
 if (form) {
+  const emailLink = document.querySelector('#firm-email');
+  const copyButton = document.querySelector('#copy-email');
+  const copyStatus = document.querySelector('#copy-status');
+  const recipient = emailLink.getAttribute('href');
+
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(emailLink.textContent.trim());
+      copyStatus.textContent = 'Email address copied.';
+    } catch {
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(emailLink);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      copyStatus.textContent = 'Copy the email address shown above.';
+    }
+  });
+
   const selectedPractice = new URLSearchParams(window.location.search).get('practice');
   if ([...practiceArea.options].some((option) => option.value === selectedPractice)) {
     practiceArea.value = selectedPractice;
@@ -55,8 +77,8 @@ if (form) {
       '',
       message
     ].join('\r\n'));
-    status.textContent = 'Send the draft from your email app. You can also use the contact email on this page.';
-    window.location.href = `mailto:contact@lentonssolicitors.com?subject=${subject}&body=${body}`;
+    status.textContent = 'Send the draft from your email app. If no app opens, use Copy email address.';
+    window.location.href = `${recipient}?subject=${subject}&body=${body}`;
   });
 
   form.addEventListener('input', () => {

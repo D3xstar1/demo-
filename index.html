@@ -20,7 +20,6 @@
         <a href="about.html">The firm</a>
         <a href="practices.html">Practice areas</a>
         <a href="#people">People</a>
-        <a href="#insights">News &amp; insights</a>
         <a class="button outline" href="#contact">Contact us</a>
       </nav>
     </div>
@@ -65,20 +64,16 @@
         <article id="jide"><img class="people-portrait" src="jide-bada.webp" alt="" width="478" height="505" loading="lazy"><div><h3><a href="jide-bada.html">Jide Bada</a></h3><p>Consultant</p></div></article>
       </div>
     </section>
-    <section class="insights" id="insights" aria-labelledby="insights-title">
-      <div class="wrap section split">
-        <h2 id="insights-title">News &amp; insights</h2>
-        <p>There are no published articles at present.</p>
-      </div>
-    </section>
     <section class="wrap section split contact" id="contact" aria-labelledby="contact-title">
       <div>
         <p class="eyebrow">Contact</p>
         <h2 id="contact-title">Tell us about your matter.</h2>
         <address class="contact-address">
           <p>22 Glover Road, Ikoyi<br>Lagos, Nigeria</p>
-          <p><a href="tel:+2348086104105">+234 808 610 4105</a><br><a href="mailto:contact@lentonssolicitors.com">contact@lentonssolicitors.com</a></p>
+          <p><a href="tel:+2348086104105">+234 808 610 4105</a><br><a id="firm-email" href="mailto:contact@lentonssolicitors.com">contact@lentonssolicitors.com</a></p>
         </address>
+        <button class="button outline" id="copy-email" type="button" hidden>Copy email address</button>
+        <p class="form-status" id="copy-status" role="status"></p>
       </div>
       <form aria-describedby="form-note delivery-note">
         <p id="form-note">Please do not send confidential documents or information until Lentons Solicitors has confirmed it can act for you. Submitting an enquiry does not create a lawyer-client relationship.</p>
@@ -90,8 +85,8 @@
         </div>
         <label>Message<textarea id="enquiry-message" required rows="4" maxlength="1000"></textarea></label>
         <label class="check"><input type="checkbox" required> I have read the confidentiality notice above.</label>
-        <p id="delivery-note">This opens an email draft for you to review and send.</p>
-        <button class="button dark" type="submit" disabled>Send enquiry</button>
+        <p id="delivery-note">Review and send the draft yourself from your email app. If no app opens, copy the firm’s email address and use your preferred email service.</p>
+        <button class="button dark" type="submit" disabled>Open email draft</button>
         <p class="form-status" role="status"></p>
       </form>
     </section>
