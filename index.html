@@ -5,8 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f4ef">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Lentons Solicitors is a Lagos law firm advising on energy, infrastructure, disputes, wealth management and pensions.">
+  <meta name="description" content="Lentons Solicitors advises businesses, investors, trustees and families on Nigerian energy, infrastructure, disputes, wealth management and pensions.">
   <title>Lentons Solicitors | Lagos Law Firm</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lentons Solicitors">
+  <meta property="og:title" content="Lentons Solicitors | Lagos Law Firm">
+  <meta property="og:description" content="Lentons Solicitors advises businesses, investors, trustees and families on Nigerian energy, infrastructure, disputes, wealth management and pensions.">
+  <meta property="og:url" content="https://d3xstar1.github.io/demo-/">
+  <meta property="og:image" content="https://d3xstar1.github.io/demo-/social-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated Lagos skyline at dusk">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LegalService",
+      "name": "Lentons Solicitors",
+      "description": "Lentons Solicitors advises businesses, investors, trustees and families on Nigerian energy, infrastructure, disputes, wealth management and pensions.",
+      "telephone": "+2348086104105",
+      "email": "contact@lentonssolicitors.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "22 Glover Road, Ikoyi",
+        "addressLocality": "Lagos",
+        "addressCountry": "NG"
+      }
+    }
+  </script>
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
 </head>
@@ -29,9 +56,12 @@
       <div class="hero-image" aria-hidden="true"></div>
       <div class="wrap hero-content">
         <p class="eyebrow">Lagos, Nigeria</p>
-        <h1 id="hero-title">Clear advice for<br> complex matters.</h1>
-        <p class="hero-copy">Nigerian legal counsel for companies, investors, trustees and families. We advise on energy, infrastructure, disputes, wealth and pensions.</p>
-        <a class="button brand" href="practices.html">Explore our practice</a>
+        <h1 id="hero-title">Nigerian legal counsel with an international outlook</h1>
+        <p class="hero-copy">From our Lagos office, we advise companies, investors, trustees and families on energy, infrastructure, disputes, wealth management and pensions.</p>
+        <div class="hero-actions">
+          <a class="button brand" href="#contact">Speak to a lawyer</a>
+          <a class="button hero-secondary" href="practices.html">Explore our practice</a>
+        </div>
       </div>
     </section>
     <section class="wrap section practice" id="practice" aria-labelledby="practice-title">
@@ -70,12 +100,13 @@
         <h2 id="contact-title">Tell us about your matter.</h2>
         <address class="contact-address">
           <p>22 Glover Road, Ikoyi<br>Lagos, Nigeria</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=22%20Glover%20Road%2C%20Ikoyi%2C%20Lagos%2C%20Nigeria">Get directions</a></p>
           <p><a href="tel:+2348086104105">+234 808 610 4105</a><br><a id="firm-email" href="mailto:contact@lentonssolicitors.com">contact@lentonssolicitors.com</a></p>
         </address>
         <button class="button outline" id="copy-email" type="button" hidden>Copy email address</button>
         <p class="form-status" id="copy-status" role="status"></p>
       </div>
-      <form aria-describedby="form-note delivery-note">
+      <form id="enquiry-form" aria-describedby="form-note delivery-note">
         <p id="form-note">Please do not send confidential documents or information until Lentons Solicitors has confirmed it can act for you. Submitting an enquiry does not create a lawyer-client relationship.</p>
         <div class="fields">
           <label>Full name<input id="enquiry-name" required maxlength="120" autocomplete="name"></label>
@@ -86,6 +117,7 @@
         <label>Message<textarea id="enquiry-message" required rows="4" maxlength="1000"></textarea></label>
         <label class="check"><input type="checkbox" required> I have read the confidentiality notice above.</label>
         <p id="delivery-note">Review and send the draft yourself from your email app. If no app opens, copy the firm’s email address and use your preferred email service.</p>
+        <noscript><p>To make an enquiry without JavaScript, use the email address or phone number listed above.</p></noscript>
         <button class="button dark" type="submit" disabled>Open email draft</button>
         <p class="form-status" role="status"></p>
       </form>
@@ -94,8 +126,16 @@
   <footer>
     <div class="wrap footer-inner">
       <a class="wordmark" href="#top"><img src="lentons-logo.webp" alt="Lentons Solicitors" width="1040" height="378"></a>
-      <address class="footer-address">22 Glover Road, Ikoyi, Lagos, Nigeria</address>
-      <a href="#top">Back to top</a>
+      <address class="footer-address">
+        22 Glover Road, Ikoyi, Lagos, Nigeria<br>
+        <a href="tel:+2348086104105">+234 808 610 4105</a>
+      </address>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="about.html">The firm</a>
+        <a href="practices.html">Practice areas</a>
+        <a href="#people">People</a>
+        <a href="#contact">Contact us</a>
+      </nav>
     </div>
   </footer>
 </body>
